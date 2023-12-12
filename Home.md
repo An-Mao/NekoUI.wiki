@@ -4,16 +4,35 @@ Welcome to the NekoUI wiki!
 
 ## Config file
 (The configuration directory is located in the game root directory)
-### Config
+### Config  
+```
+<config>
+    <hud>
+        <showMinecraftHud>enable</showMinecraftHud>
+        <id>default</id>
+        <mob>
+            <mode>enable</mode>
+            <dynamicDisplay>enable</dynamicDisplay>
+            <poiShowRadius>80</poiShowRadius>
+            <poiSize>3</poiSize>
+            <poiRadius>22</poiRadius>
+            <poiDynamicSizeMid>7</poiDynamicSizeMid>
+            <poiDynamicRadiusMid>11</poiDynamicRadiusMid>
+            <poiDynamicSizeClose>11</poiDynamicSizeClose>
+            <poiDynamicRadiusClose>5</poiDynamicRadiusClose>
+        </mob>
+    </hud>
+</config>
+```  
 #### Hud
-`<showMinecraftHud>enable</showMinecraftHud>`  
+`showMinecraftHud`  
 Optional content:**enable/disenable**  
 Show or hide Minecraft Hud  
 
-`<id>default</id>`  
+`id`  
 Displayed hud config id,NekoUI-Hud.xml root tag  
 <mob>  
-`<mode>enable</mode>`  
+`mode`  
 Optional content:**enable/disenable**  
 Enable/disable mob instructions  
 
