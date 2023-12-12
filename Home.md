@@ -36,14 +36,16 @@ Displayed hud config id,NekoUI-Hud.xml root tag
 Optional content:**enable/disenable**  
 Enable/disable mob instructions  
 
-`<dynamicDisplay>enable</dynamicDisplay>`  
-`<poiShowRadius>80</poiShowRadius>`  
-`<poiSize>3</poiSize>`  
-`<poiRadius>22</poiRadius>`  
-`<poiDynamicSizeMid>7</poiDynamicSizeMid>`  
-`<poiDynamicRadiusMid>11</poiDynamicRadiusMid>`  
-`<poiDynamicSizeClose>11</poiDynamicSizeClose>`  
-`<poiDynamicRadiusClose>5</poiDynamicRadiusClose>`  
+`dynamicDisplay`  
+Optional content:**enable/disenable**  
+dynamic point  
+`poiShowRadius`  
+`poiSize`  
+`poiRadius`  
+`poiDynamicSizeMid`  
+`poiDynamicRadiusMid`  
+`poiDynamicSizeClose`  
+`poiDynamicRadiusClose`  
 ### hud config  
 ```
 <default>
