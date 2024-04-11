@@ -1,186 +1,526 @@
 # NekoUI
 
 Welcome to the NekoUI wiki!
+ver 0.0.13+
 
-## Config file
-(The configuration directory is located in the game root directory)
-### Config  
+
+## Config file  
+[config.json](#config.json)  
+[hide-gui.json](#hide-gui.json)  
+[hotbar.json](#hotbar.json)  
+[menu.json](#menu.json)  
+[mob-direction.json](#mob-direction.json)  
+[screen-elements.json](#screen-elements.json)  
+
+### config.json
 ```
-<config>
-    <hud>
-        <showMinecraftHud>enable</showMinecraftHud>
-        <id>default</id>
-        <mob>
-            <mode>enable</mode>
-            <dynamicDisplay>enable</dynamicDisplay>
-            <poiShowRadius>80</poiShowRadius>
-            <poiSize>3</poiSize>
-            <poiRadius>22</poiRadius>
-            <poiDynamicSizeMid>7</poiDynamicSizeMid>
-            <poiDynamicRadiusMid>11</poiDynamicRadiusMid>
-            <poiDynamicSizeClose>11</poiDynamicSizeClose>
-            <poiDynamicRadiusClose>5</poiDynamicRadiusClose>
-        </mob>
-    </hud>
-</config>
+{
+  "renderScreenElement": true,
+  "outputGuiId": false,
+  "menu": true
+}
 ```  
-#### Hud
-`showMinecraftHud`  
-Optional content:**enable/disenable**  
-Show or hide Minecraft Hud  
+true Enable, false Disable.  
 
-`id`  
-Displayed hud config id,NekoUI-Hud.xml root tag  
-<mob>  
-`mode`  
-Optional content:**enable/disenable**  
-Enable/disable mob instructions  
+### hide-gui.json
+```
+[
+  "minecraft:experience_bar",
+  "minecraft:hotbar",
+  "minecraft:player_health",
+  "minecraft:food_level",
+  "minecraft:armor_level",
+  "minecraft:air_level"
+]
+```  
+Gui ID to be disabled, ID can be viewed by opening outputGuiId
 
-`dynamicDisplay`  
-Optional content:**enable/disenable**  
-dynamic point  
-`poiShowRadius`  
-`poiSize`  
-`poiRadius`  
-`poiDynamicSizeMid`  
-`poiDynamicRadiusMid`  
-`poiDynamicSizeClose`  
-`poiDynamicRadiusClose`  
-### hud config  
+
+### hotbar.json
 ```
-<default>
-    <hud>
-        <info>
-            <mode>enable</mode>
-            <x>3</x>
-            <y>39</y>
-            <space>auto</space>
-        </info>
-        <item>
-            <mode>enable</mode>
-            <dynamicDisplay>enable</dynamicDisplay>
-            <x>7</x>
-            <y>24</y>
-            <space>17</space>
-        </item>
-    </hud>
-    <infoKey>
-        <s>
-            <tipType>icon</tipType>
-            <tipId>damage</tipId>
-            <tipX>0</tipX>
-            <tipY>15</tipY>
-            <infoX>15</infoX>
-            <infoY>15</infoY>
-            <infoColor>336699</infoColor>
-            <keyType>0</keyType>
-            <key>atkWithItem</key>
-        </s>
-        <s>
-            <tipType>icon</tipType>
-            <tipId>exp</tipId>
-            <tipX>0</tipX>
-            <tipY>30</tipY>
-            <infoX>15</infoX>
-            <infoY>30</infoY>
-            <infoColor>336699</infoColor>
-            <keyType>1</keyType>
-            <key>XpLevel</key>
-        </s>
-        <s>
-            <tipType>icon</tipType>
-            <tipId>hunger</tipId>
-            <tipX>0</tipX>
-            <tipY>40</tipY>
-            <infoX>15</infoX>
-            <infoY>40</infoY>
-            <infoColor>336699</infoColor>
-            <keyType>0</keyType>
-            <key>hunger</key>
-        </s>
-        <s>
-            <tipType>icon</tipType>
-            <tipId>luck</tipId>
-            <tipX>0</tipX>
-            <tipY>50</tipY>
-            <infoX>15</infoX>
-            <infoY>50</infoY>
-            <infoColor>336699</infoColor>
-            <keyType>0</keyType>
-            <key>luck</key>
-        </s>
-        <s>
-            <tipType>icon</tipType>
-            <tipId>health</tipId>
-            <tipX>0</tipX>
-            <tipY>60</tipY>
-            <infoX>15</infoX>
-            <infoY>60</infoY>
-            <infoColor>336699</infoColor>
-            <keyType>0</keyType>
-            <key>health</key>
-        </s>
-    </infoKey>
-    <infoText>
-        <txt>
-            <id>lvl</id>
-            <con>level:</con>
-            <color>669900</color>
-        </txt>
-        <txt>
-            <id>health</id>
-            <con>Health:</con>
-            <color>669900</color>
-        </txt>
-        <txt>
-            <id>speed</id>
-            <con>Speed:</con>
-            <color>669900</color>
-        </txt>
-    </infoText>
-    <infoIcon>
-        <ico>
-            <id>exp</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/item/experience_bottle.png</path>
-        </ico>
-        <ico>
-            <id>health</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/mob_effect/regeneration.png</path>
-        </ico>
-        <ico>
-            <id>hunger</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/mob_effect/hunger.png</path>
-        </ico>
-        <ico>
-            <id>luck</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/mob_effect/luck.png</path>
-        </ico>
-        <ico>
-            <id>damage</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/mob_effect/strength.png</path>
-        </ico>
-        <ico>
-            <id>speed</id>
-            <width>10</width>
-            <height>10</height>
-            <mod>minecraft</mod>
-            <path>textures/mob_effect/speed.png</path>
-        </ico>
-    </infoIcon>
-</default>
+{
+  "enable": true,
+  "dynamicDisplay": false,
+  "startX": "center",
+  "startY": "bottom",
+  "x": 7,
+  "y": -24,
+  "space": 17,
+  "direction": "horizontal"
+}
+```  
+direction:horizontal / vertical;
+
+
+### menu.json
 ```
+{
+  "1": {
+    "name": "slot?0",
+    "type": 2,
+    "value": "49"
+  },
+  "2": {
+    "name": "slot?1",
+    "type": 2,
+    "value": "50"
+  },
+  "3": {
+    "name": "slot?2",
+    "type": 2,
+    "value": "51"
+  },
+  "4": {
+    "name": "slot?3",
+    "type": 2,
+    "value": "52"
+  },
+  "5": {
+    "name": "slot?4",
+    "type": 2,
+    "value": "53"
+  },
+  "6": {
+    "name": "slot?5",
+    "type": 2,
+    "value": "54"
+  },
+  "7": {
+    "name": "slot?6",
+    "type": 2,
+    "value": "55"
+  },
+  "8": {
+    "name": "slot?7",
+    "type": 2,
+    "value": "56"
+  },
+  "9": {
+    "name": "slot?8",
+    "type": 2,
+    "value": "57"
+  },
+  "10": {
+    "name": "send message",
+    "type": 0,
+    "value": "test"
+  },
+  "11": {
+    "name": "send command",
+    "type": 1,
+    "value": "time set day"
+  },
+  "12": {
+    "name": "item?minecraft:apple",
+    "type": 1,
+    "value": "time set night"
+  }
+}
+```  
+"1/2/3": Custom ids can be characters;
+"name": Content to display；
+> Advanced Display type?value;
+>   
+> type:slot  
+> value:Player Inventory Grid Index(0,1,2,3,4,5...)  
+>    
+> type:item  
+> value:modid:item   
+"type": 0 -> chat msg, 1 -> command msg, 2 -> key sim;  
+
+### mob-direction.json
+```
+{
+  "enable": true,
+  "dynamicDisplay":true,
+  "poiShowRadius":80,
+  "poiRadius":22,
+  "poiSize":11,
+  "poiMaxSize": 11,
+  "poiMinSize": 2,
+  "ratio":-0.5
+}
+```  
+
+
+
+### screen-elements.json
+```
+{
+  "custom_id_name": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      0,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/strength.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "atkWithItem",
+          "color": "rainbow"
+        }
+      }
+    ]
+  },
+  "exp": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      12,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/item/experience_bottle.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "lvl",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "hunger": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      24,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/hunger.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "hunger",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "luck": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      36,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/luck.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "luck",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "speed": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      48,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/speed.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "speed",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "health": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      60,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/regeneration.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "health",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "armor": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      70,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/item/iron_chestplate.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "armor",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "armor_toughness": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      80,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/item/netherite_chestplate.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "armorToughness",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "air": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      90,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/water_breathing.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "airSupply",
+          "color": "ffffff"
+        }
+      }
+    ]
+  },
+  "name": {
+    "x": "left",
+    "y": "center",
+    "pos": [
+      10,
+      100,
+      0
+    ],
+    "elements": [
+      {
+        "pos": [
+          0,
+          0
+        ],
+        "type": 0,
+        "parameter": {
+          "mod": "minecraft",
+          "path": "textures/mob_effect/water_breathing.png",
+          "width": 10,
+          "height": 10
+        }
+      },
+      {
+        "pos": [
+          10,
+          0
+        ],
+        "type": 2,
+        "parameter": {
+          "key": "playerName.js",
+          "color": "rainbow"
+        }
+      }
+    ]
+  }
+}
+```  
+"x":center,right,left  
+"y":center,bottom,top  
+"pos": [x,y,z]  
+  As opposed to xy,The higher the z, the higher the priority.  
+"elements": Array of any number greater than 0
+> pos:[x,y] relative to the position of the previous pos.  
+> type: 0 or 1  
+
+>> image(0)  
+>>> mod: moid  
+>>> path: path  
+>>> width: image width  
+>>> height: image height  
+
+>> key(1)  
+>>> If it ends in .js, it will be executed as js code and the corresponding file path should be 'config/NekoUI/JavaScript/'.  
+>>> The following variables are passed in:  
+>>> player = localPlayer obj  
+>>> playerData = localPlayer nbt  
+
+>> Other permitted   
+>>> "xp","lvl","health","maxHealth","hunger","atk","atkWithItem","luck","speed","posX","posY","posZ","dayTime","gameTime","airSupply","armor","armorToughness","attackSpeed","attackKnockBack","serverPing";  
+
+>color: Integer color，If it is 'rainbow', it will be displayed as a dynamic color.
+
