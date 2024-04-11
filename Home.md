@@ -5,12 +5,12 @@ ver 0.0.13+
 
 
 ## Config file  
-[config.json](#config.json)  
-[hide-gui.json](#hide-gui.json)  
-[hotbar.json](#hotbar.json)  
-[menu.json](#menu.json)  
-[mob-direction.json](#mob-direction.json)  
-[screen-elements.json](#screen-elements.json)  
+[config.json](#configjson)  
+[hide-gui.json](#hide-guijson)  
+[hotbar.json](#hotbarjson)  
+[menu.json](#menujson)  
+[mob-direction.json](#mob-directionjson)  
+[screen-elements.json](#screen-elementsjson)  
 
 ### config.json
 ```
