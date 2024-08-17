@@ -16,7 +16,7 @@ Applicable to versions **24.08.1700** and above
 - [ban-screen.json](#ban-screenjson)
 - [health-bar.json](#health-barjson)
 - [pages.json](#pagesjson)
-- [projects.json](projectsjson)  
+- [projects.json](#projectsjson)  
 
 <br>
 
