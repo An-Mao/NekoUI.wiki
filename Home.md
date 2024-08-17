@@ -1,526 +1,225 @@
 # NekoUI
 
-Welcome to the NekoUI wiki!
-ver 0.0.13+
+Welcome to visit the Neko UI Wiki
+Applicable to versions **24.08.1700** and above
 
+**This page is based on the Chinese translation, there may be errors, welcome to point out!**
 
-## Config file  
-[config.json](#configjson)  
-[hide-gui.json](#hide-guijson)  
-[hotbar.json](#hotbarjson)  
-[menu.json](#menujson)  
-[mob-direction.json](#mob-directionjson)  
-[screen-elements.json](#screen-elementsjson)  
+## List of configuration files  
 
-### config.json
+- [config.json](#configjson)
+- [hide-gui.json](#hide-guijson)
+- [hotbar.json](#hotbarjson)
+- [menu-config.json](#menu-configjson)
+- [mob-direction.json](#mob-directionjson)
+- [screen-elements.json](#screen-elementsjson)
+- [ban-screen.json](#ban-screenjson)
+- [health-bar.json](#health-barjson)
+- [pages.json](#pagesjson)
+- [projects.json](projectsjson)  
+
+<br>
+
+## config.json
+***
 ```
 {
-  "renderScreenElement": true,
-  "outputGuiId": false,
-  "menu": true
+  "renderScreenElement": true,//Render screen elements. When turned off, no content in screen-elements.json will be rendered.
+  "outputGuiId": false,//Output the registered ID of Gui. This function has been invalid since 1.2x.x.
+  "outputScreenPathName": false,//Output the path of the screen interface (Screen).
+  "menu": true,//Shortcut menu.
+  "autoPage": false//Auto page mode of the menu. When enabled, pages are automatically generated based on the content of projects.json.
 }
-```  
-true Enable, false Disable.  
+```
+<br>
 
-### hide-gui.json
+
+## hide-gui.json
+***
 ```
 [
-  "minecraft:experience_bar",
-  "minecraft:hotbar",
-  "minecraft:player_health",
-  "minecraft:food_level",
-  "minecraft:armor_level",
-  "minecraft:air_level"
+  "minecraft:experience_bar",//Format: modid:id
+  "minecraft:hotbar"
 ]
 ```  
-Gui ID to be disabled, ID can be viewed by opening outputGuiId
+Disable the display of certain guis. It becomes invalid after 1.2x.x. When renderScreenElement is enabled, some original elements are automatically disabled.
 
 
-### hotbar.json
+## hotbar.json
+***
+Configuration file for rendering the shortcut bar
 ```
 {
-  "enable": true,
-  "dynamicDisplay": false,
-  "startX": "center",
-  "startY": "bottom",
-  "x": 7,
-  "y": -24,
-  "space": 17,
-  "direction": "horizontal"
+  "enable": true,//Whether to enable.
+  "dynamicDisplay": false,//Dynamic display.
+  "startX": "center",//The origin X coordinate of the rendering. 【center】is the center of the screen, 【right】is the width of the screen, and other contents are 0.
+  "startY": "bottom",//The origin Y coordinate of the rendering. 【center】is the center of the screen, 【bottom】is the height of the screen, and other contents are 0.
+  "x": 7,//X-axis offset.
+  "y": -24,//Y-axis offset.
+  "space": 17,//The spacing of each grid.
+  "direction": "horizontal"//Direction, <horizontal>Horizontal, <vertical>Vertical
 }
-```  
-direction:horizontal / vertical;
+```   
 
 
-### menu.json
+### projects.json
+***
+Project configuration file
 ```
 {
-  "1": {
+  "1": {//Project ID can be non-numeric
     "name": "slot?0",
-    "type": 2,
-    "value": "49"
-  },
-  "2": {
-    "name": "slot?1",
-    "type": 2,
-    "value": "50"
-  },
-  "3": {
-    "name": "slot?2",
-    "type": 2,
-    "value": "51"
-  },
-  "4": {
-    "name": "slot?3",
-    "type": 2,
-    "value": "52"
-  },
-  "5": {
-    "name": "slot?4",
-    "type": 2,
-    "value": "53"
-  },
-  "6": {
-    "name": "slot?5",
-    "type": 2,
-    "value": "54"
-  },
-  "7": {
-    "name": "slot?6",
-    "type": 2,
-    "value": "55"
-  },
-  "8": {
-    "name": "slot?7",
-    "type": 2,
-    "value": "56"
-  },
-  "9": {
-    "name": "slot?8",
-    "type": 2,
-    "value": "57"
-  },
-  "10": {
-    "name": "send message",
-    "type": 0,
-    "value": "test"
-  },
-  "11": {
-    "name": "send command",
-    "type": 1,
-    "value": "time set day"
-  },
-  "12": {
-    "name": "item?minecraft:apple",
-    "type": 1,
-    "value": "time set night"
+           //The displayed content. Except for the following cases, it is directly rendered as text.
+           //When it is 【slot?x】, it displays the player's item, where x is the index of the item grid.
+           //When it is 【item?modid:item】, the item is rendered. modid is the id of the mod, and item is the registered id of the item.
+           //When it is 【image?modid:path/image】, the image is rendered.
+    "type": 2, //Operation type 【0】Send ordinary chat messages, 【1】Send commands, 【2】Simulate key presses, 【3】Run Js scripts.
+    "value": "49" //Operation value. In the simulated key press mode, it needs to be the key value. In the script mode, it needs to be the js file name. The js file should be located in the JavaScript folder of this mod.
   }
 }
 ```  
-"1/2/3": Custom ids can be characters;
-"name": Content to display；
-> Advanced Display type?value;
->   
-> type:slot  
-> value:Player Inventory Grid Index(0,1,2,3,4,5...)  
->    
-> type:item  
-> value:modid:item   
-"type": 0 -> chat msg, 1 -> command msg, 2 -> key sim;  
+Note: In the script mode, the following variables have been passed to js and can be used directly
+> x: The x point of the drawing.  
+> y: The y point of the drawing.  
+> screenWidth: The width of the screen.  
+> screenHeight: The height of the screen.  
+> server: The connected server.  
+> player: The local player.  
+> playerNbt: The nbt of the player.  
+> guiGraphics: The drawing class. Content can be drawn using this variable.  
+> minecraft: The Minecraft instance. 
 
-### mob-direction.json
+## mob-direction.json
+***
+Mob direction indicator configuration file  
 ```
 {
-  "enable": true,
-  "dynamicDisplay":true,
-  "poiShowRadius":80,
-  "poiRadius":22,
-  "poiSize":11,
-  "poiMaxSize": 11,
-  "poiMinSize": 2,
-  "ratio":-0.5
+  "enable": true,//Whether to enable.
+  "dynamicDisplay": true,//Dynamic display size.
+  "poiShowRadius": 80,//Rendering radius.
+  "poiSize": 11,//Size of the point for rendering.
+  "poiRadius": 22,//Render the mobs within this distance.
+  "poiMaxSize": 9,//Maximum size of the point for rendering.
+  "poiMinSize": 2,//Minimum size of the point for rendering.
+  "ratio": -0.5,//Scaling ratio.
+  "onlyLivingEntity": true,//Render only living entities.
+  "notInListMode": true,//Render when the mob is not in the list.
+  "entityList": {//Entity list.
+    "minecraft.chest_minecart": true//【modid:entity】 When it is true, it will be rendered regardless of any situation. When it is false, it will not be rendered regardless of any situation.
+  },
+  "defaultColor": "0xFF000000",//Default rendering color.
+  "useEggColor": true,//Generate the rendering color of each entity based on the spawn egg.
+  "eggLayerIndex": 0,//Spawn egg layer index.
+  "entityColors": {//Color list of entity points.
+    "minecraft.player": "0x56FFFFFF"//The rendering color of each entity point can be set separately.
+  }
 }
 ```  
 
 
 
-### screen-elements.json
+## screen-elements.json
+***
 ```
 {
-  "custom_id_name": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      0,
-      0
+  "custom_id_name": {//Custom ID.
+    "x": "left",//The origin X coordinate of the rendering. 【center】is the center of the screen, 【right】is the width of the screen, and other contents are 0.
+    "y": "center",//The origin Y coordinate of the rendering. 【center】is the center of the screen, 【bottom】is the height of the screen, and other contents are 0.
+    "pos": [//Offset.
+      10,//X-axis offset.
+      0,//Y-axis offset.
+      0//Z-axis offset. The higher the z, the upper the rendering layer (just the layer is upper, not the distance is upper. The higher the z, the smaller the probability of being blocked by other elements, but it is not that the higher the better).
     ],
-    "elements": [
+    "elements": [//Rendering elements.
       {
-        "pos": [
-          0,
-          0
+        "pos": [//Coordinate offset. The offset here is relative to the pos with the z-axis above for the convenience of the requirements of the rendering coordinate when there are multiple rendering elements.
+          0,//X-axis offset.
+          0//Y-axis offset.
         ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/strength.png",
-          "width": 10,
-          "height": 10
+        "type": 0,//Rendering type. In the high version, it has been changed to text format, although filling in numbers can also be used. 【0 or Image】Render an image.
+        "parameter": {//Rendering parameters. Different modes have different parameter requirements.
+          "mod": "minecraft",//The mod of the image to be referenced.
+          "path": "textures/mob_effect/strength.png",//Image path.
+          "width": 10,//Rendering width.
+          "height": 10//Rendering height.
         }
       },
       {
-        "pos": [
+        "pos": [//Coordinate offset. The offset here is relative to the pos with the z-axis above for the convenience of the requirements of the rendering coordinate when there are multiple rendering elements.
           10,
           0
         ],
-        "type": 2,
-        "parameter": {
+        "type": 2,//Rendering type.
+        "parameter": {//Parameters.
           "key": "atkWithItem",
-          "color": "rainbow"
-        }
-      }
-    ]
-  },
-  "exp": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      12,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/item/experience_bottle.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "lvl",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "hunger": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      24,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/hunger.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "hunger",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "luck": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      36,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/luck.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "luck",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "speed": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      48,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/speed.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "speed",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "health": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      60,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/regeneration.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "health",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "armor": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      70,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/item/iron_chestplate.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "armor",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "armor_toughness": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      80,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/item/netherite_chestplate.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "armorToughness",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "air": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      90,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/water_breathing.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "airSupply",
-          "color": "ffffff"
-        }
-      }
-    ]
-  },
-  "name": {
-    "x": "left",
-    "y": "center",
-    "pos": [
-      10,
-      100,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": 0,
-        "parameter": {
-          "mod": "minecraft",
-          "path": "textures/mob_effect/water_breathing.png",
-          "width": 10,
-          "height": 10
-        }
-      },
-      {
-        "pos": [
-          10,
-          0
-        ],
-        "type": 2,
-        "parameter": {
-          "key": "playerName.js",
-          "color": "rainbow"
+          "color": "rainbow"//0xffffffff format. When it is "rainbow", it is a dynamic rainbow color.
         }
       }
     ]
   }
 }
 ```  
-"x":center,right,left  
-"y":center,bottom,top  
-"pos": [x,y,z]  
-  As opposed to xy,The higher the z, the higher the priority.  
-"elements": Array of any number greater than 0
-> pos:[x,y] relative to the position of the previous pos.  
-> type: 0 or 1  
+Rendering types  
+> The following require four necessary parameters (mod, path, width, height).
+>> 【**0** or **Image**】Render an image.  
+>
+> The following require two necessary parameters (key, color).
+>> 【**1** or **Self**】Render the content of the key.
+>> 【**2** or **Custom**】Get information based on the key and then render. The key supports the following contents ("xp", "lvl", "health", "maxHealth", "hunger", "atk", "atkWithItem", "luck", "speed", "posX", "posY", "posZ", "dayTime", "gameTime", "airSupply", "armor", "armorToughness", "attackSpeed", "attackKnockBack", "serverPing"), and other contents are invalid.
+>> 【**3** or **PlayerData**】Get the player's attributes based on the Key and then render. The key is the registered ID of the attribute modifier.
+>> 【**4** or **Js**】Execute the js script. If the content is returned, it is rendered. The script can also render itself. The key is the js file, and the file should be located in the JavaScript folder of this mod.
+>
+> The following requires one necessary parameter (key).
+>> 【**5** or **Slot**】Render the item in the player's item slot. The key is the grid index.   
 
->> image(0)  
->>> mod: moid  
->>> path: path  
->>> width: image width  
->>> height: image height  
 
->> key(1)  
->>> If it ends in .js, it will be executed as js code and the corresponding file path should be 'config/NekoUI/JavaScript/'.  
->>> The following variables are passed in:  
->>> player = localPlayer obj  
->>> playerData = localPlayer nbt  
+Note: In the script mode, the following variables have been passed to js and can be used directly.  
+> minecraft: Minecraft instance.  
 
->> Other permitted   
->>> "xp","lvl","health","maxHealth","hunger","atk","atkWithItem","luck","speed","posX","posY","posZ","dayTime","gameTime","airSupply","armor","armorToughness","attackSpeed","attackKnockBack","serverPing";  
+## health-bar.json
+***
+```
+{
+  "enable": true,//Enable the mob health bar.
+  "renderDistance": 30,//Rendering distance.
+  "renderTop": 0.5,//Rendering top position.
+  "renderHealthBar": true,//Render the health bar.
+  "renderHealthBarText": true,//Render the health text.
+  "renderEffect": true,//Render the mob effect.
+  "effectRenderImage": true,//Render the effect image.
+  "effectImageRotationAngle": 10000,//Rotation offset of the effect image.
+  "renderOnlyView": true//Render only the mobs seen.
+}
+```
 
->color: Integer color，If it is 'rainbow', it will be displayed as a dynamic color.
-
+## menu-config.json
+***
+```
+{//This file is only valid when the automatic page mode is enabled.
+  "sectors": 9,//Number of items per page.
+  "innerRadius": 20,//Inner circle radius.
+  "outerRadius": 80,//Outer circle radius.
+  "SelectColor": "50ffffff",//Deprecated.
+  "UsualColor": "70000000"//Deprecated.
+}
+```
+## pages.json
+***
+```
+{//This file is only valid when the automatic page mode is disabled.
+  "page1": {//Page ID.
+    "title": "Item Page",//Page title.
+    "projectNumber": 9,//Number of page elements.
+    "innerRadius": 30,//Inner circle radius.
+    "outerRadius": 60,//Outer circle radius.
+    "projects": {//Projects.
+      "1": {//Index of the page project.
+        "key": "2",//Project ID. It should be the project ID in projects.json.
+        "textNormalColor": "0xff00ffff",//Normal color of the text. When it is "auto", the color of the color scheme is used.
+        "textHighlightColor": "0xff00ff00",//Highlight color of the text. When it is "auto", the color of the color scheme is used.
+        "backgroundNormalColor": "0x70000000",//Normal color of the background. When it is "auto", the color of the color scheme is used.
+        "backgroundHighlightColor": "0x50ffffff",//Highlight color of the background. When it is "auto", the color of the color scheme is used.
+      }
+   }
+}
+``` 
