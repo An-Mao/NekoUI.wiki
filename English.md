@@ -62,7 +62,7 @@ Configuration file for rendering the shortcut bar
 ```   
 
 
-### projects.json
+## projects.json
 ***
 Project configuration file
 ```
