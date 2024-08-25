@@ -78,15 +78,7 @@ Project configuration file
   }
 }
 ```  
-Note: In the script mode, the following variables have been passed to js and can be used directly
-> x: The x point of the drawing.  
-> y: The y point of the drawing.  
-> screenWidth: The width of the screen.  
-> screenHeight: The height of the screen.  
-> server: The connected server.  
-> player: The local player.  
-> playerNbt: The nbt of the player.  
-> guiGraphics: The drawing class. Content can be drawn using this variable.  
+Note: In the script mode, the following variables have been passed to js and can be used directly  
 > minecraft: The Minecraft instance. 
 
 ## mob-direction.json
@@ -174,6 +166,14 @@ Rendering types
 
 
 Note: In the script mode, the following variables have been passed to js and can be used directly.  
+> x: The x point of the drawing.  
+> y: The y point of the drawing.  
+> screenWidth: The width of the screen.  
+> screenHeight: The height of the screen.  
+> server: The connected server.  
+> player: The local player.  
+> playerNbt: The nbt of the player.  
+> guiGraphics: The drawing class. Content can be drawn using this variable.  
 > minecraft: Minecraft instance.  
 
 ## health-bar.json
