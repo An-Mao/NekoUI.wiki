@@ -67,29 +67,28 @@ poseStack.popPose();
 //Returns empty text if no additional text rendering is required
 "";
 ```
-Save the above code and add the following code to “screen-elements.json” which is located under “config/NekoUI”.
+Save the above code to `ScreenElement` which is located under “config/NekoUI”.
 ```
-  "center_health": {
-    "x": "center",
-    "y": "center",
-    "pos": [
-      0,
-      0,
-      0
-    ],
-    "elements": [
-      {
-        "pos": [
-          0,
-          0
-        ],
-        "type": "Js",
-        "parameter": {
-          "key": "CenterHealth.js",
-          "color": "ffffff"
-        }
-      }
-    ]
-  }
+{
+  "x": "center",
+  "y": "center",
+  "pos": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "elements": [
+    {
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "type": "Js",
+      "key": "CenterHealth.js",
+      "color": "ffffffff"
+    }
+  ]
+}
 ```
 **Note the json format**
